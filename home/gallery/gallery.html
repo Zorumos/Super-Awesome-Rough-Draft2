@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery</title>
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- PAGE TITLE -->
+      <header class="header">
+        <h1 class="title">Gallery</h1>
+        <p class="subtitle">Choose a chapter</p>
+        <button class="back-btn" onclick="goHome()">Back to Home</button>
+      </header>
+
+      <!-- CHAPTER LIST -->
+      <section class="chapter-list">
+        <!-- CHAPTER 1 -->
+        <div
+          class="chapter chapter-1"
+          data-target="chapters/chapter1/chapter1.html"
+        >
+          <div class="chapter-overlay">
+            <p class="chapter-date">December 24th, 2025 – August 1st, 2026</p>
+            <p class="chapter-title">Chapter 1: The Beginning of The Mystery</p>
+            <p class="chapter-desc">Where everything started.</p>
+          </div>
+        </div>
+
+        <!-- CHAPTER 2 -->
+        <div class="chapter chapter-2" data-target="chapters/chapter2.html">
+          <div class="chapter-overlay">
+            <p class="chapter-date">August 2nd, 2026 – Present</p>
+            <p class="chapter-title">
+              Chapter 2: The Man Murdered In The Locker Room
+            </p>
+            <p class="chapter-desc">why he die and ALSO WE DATING AYYE</p>
+          </div>
+        </div>
+
+        <!-- CHAPTER 3 -->
+        <div class="chapter chapter-3" data-target="chapters/chapter3.html">
+          <div class="chapter-overlay">
+            <p class="chapter-date">N/A</p>
+            <p class="chapter-title">Investigating The Body</p>
+            <p class="chapter-desc">Hi Minh Anh</p>
+          </div>
+        </div>
+
+        <!-- CHAPTER 4 -->
+        <div class="chapter chapter-4" data-target="chapters/chapter4.html">
+          <div class="chapter-overlay">
+            <p class="chapter-date">N/A</p>
+            <p class="chapter-title">Chapter 4: The SUSpect</p>
+            <p class="chapter-desc">aheheheh SUS</p>
+          </div>
+        </div>
+
+        <!-- CHAPTER 5 -->
+        <div class="chapter chapter-5" data-target="chapters/chapter5.html">
+          <div class="chapter-overlay">
+            <p class="chapter-date">N/A</p>
+            <p class="chapter-title">Chapter 5: The Weapon Found</p>
+            <p class="chapter-desc">Sigh you hate me</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="gallery.js"></script>
+  </body>
+</html>

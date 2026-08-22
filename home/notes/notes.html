@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes</title>
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 class="title">Notes</h1>
+      <p class="subtitle">Click an envelope to open your note</p>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <p id="progressPercent" class="progress-text">0% opened</p>
+
+      <button class="back-btn" onclick="goHome()">Back to Home</button>
+
+      <!-- Reset Controls -->
+      <div class="reset-controls">
+        <button class="reset-btn" onclick="resetDim()">
+          Minh Anh no Press pls
+        </button>
+        <button class="undo-btn" onclick="undoReset()">Undo Reset</button>
+      </div>
+
+      <!-- Envelope Grid -->
+      <ul class="envelope-grid" id="envelopeGrid"></ul>
+    </div>
+
+    <!-- Modal -->
+    <div id="noteModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">×</span>
+        <p id="modalText"></p>
+      </div>
+    </div>
+
+    <script src="notes.js"></script>
+  </body>
+</html>

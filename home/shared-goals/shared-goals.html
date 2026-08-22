@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shared Goals</title>
+    <link rel="stylesheet" href="shared-goals.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 class="title">Shared Goals</h1>
+      <p class="subtitle">Things we want to accomplish together</p>
+
+      <button class="back-btn" onclick="goHome()">Back to Home</button>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <p id="progressPercent" class="progress-text">0%</p>
+
+      <!-- YOUR BULLET LIST -->
+      <ul id="goalList" class="goal-list">
+        <!-- You manually type your goals here -->
+        <li data-color="#ffb6c1">PASS ALL DA CLASSES w B</li>
+        <li data-color="#c9d9c4">Get to know eachother more</li>
+        <li data-color="#ffd1dc">Study w eachother at least once</li>
+        <li data-color="#f7e6c4">Get through ALL 100 notes</li>
+        <li data-color="#c9d9c4">Date #2</li>
+        <li data-color="#ffb6c1">Don't get drunk</li>
+        <li data-color="#c9d9c4">Be TB together for a camp</li>
+      </ul>
+    </div>
+
+    <script src="shared-goals.js"></script>
+  </body>
+</html>

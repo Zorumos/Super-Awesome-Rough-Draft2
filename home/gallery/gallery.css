@@ -1,0 +1,205 @@
+/* ===========================
+   GLOBAL BACKGROUND
+   =========================== */
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+
+  background-image: url("images/background.jpg");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;
+  background-attachment: scroll;
+
+  background-color: #f5f5f5;
+
+  color: #2f3e2f;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Mobile: show full image */
+@media (max-width: 768px) {
+  body {
+    background-size: contain;
+    background-position: top center;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===========================
+   TITLE (NEW DESIGN)
+   =========================== */
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+
+  color: #ffffff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+
+  padding: 10px 20px;
+  display: inline-block;
+  border-radius: 12px;
+
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+/* ===========================
+   SUBTITLE
+   =========================== */
+
+.subtitle {
+  opacity: 0.9;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ===========================
+   BACK BUTTON
+   =========================== */
+
+.back-btn {
+  padding: 10px 22px;
+  background: #c9d9c4;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-bottom: 30px;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.back-btn:hover {
+  background: #b8cbb2;
+  transform: translateY(-3px);
+}
+
+/* ===========================
+   CHAPTER LIST
+   =========================== */
+
+.chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+/* ===========================
+   CHAPTER BOXES
+   =========================== */
+
+.chapter {
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  text-align: left;
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+
+  opacity: 0; /* Start hidden */
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+/* Fade-in when visible */
+.chapter.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover */
+.chapter:hover {
+  transform: translateY(-6px);
+}
+
+/* ===========================
+   CHAPTER BACKGROUNDS
+   =========================== */
+
+.chapter-1 {
+  background: url("images/year1.jpeg") center center / cover no-repeat;
+}
+
+.chapter-2 {
+  background: url("images/year2.JPG") center center / cover no-repeat;
+}
+
+.chapter-3 {
+  background: url("images/year3.JPG") center center / cover no-repeat;
+}
+
+.chapter-4 {
+  background: url("images/year4.JPG") center center / cover no-repeat;
+}
+
+.chapter-5 {
+  background: url("images/year5.JPG") center center / cover no-repeat;
+}
+
+/* Overlay */
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 14px;
+}
+
+.chapter-overlay {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ===========================
+   CHAPTER TEXT
+   =========================== */
+
+.chapter-date {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+
+.chapter-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.chapter-desc {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* ===========================
+   TEXT HIGHLIGHT FIX
+   =========================== */
+
+::selection {
+  background: rgba(255, 182, 193, 0.45);
+  color: white;
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Hub</title>
+    <link rel="stylesheet" href="../style.css" />
+
+    <style>
+      /* PAGE FADE-IN */
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        color: #2f3e2f;
+        opacity: 0;
+        animation: fadeIn 0.8s ease forwards;
+
+        background: url("images/background.jpg") no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* OVERLAY */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(232, 242, 228, 0.65);
+        backdrop-filter: blur(2px);
+        z-index: -1;
+      }
+
+      /* CONTAINER */
+      .home-container {
+        max-width: 900px;
+        margin: auto;
+        text-align: center;
+        padding: 50px 20px;
+      }
+
+      .welcome {
+        font-size: 2.4rem;
+        margin-bottom: 10px;
+        animation: slideDown 0.7s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          transform: translateY(-20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .desc {
+        opacity: 0.75;
+        margin-bottom: 30px;
+      }
+
+      /* SWITCH PLAYER BUTTON */
+      .switch-btn {
+        padding: 10px 22px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 10px;
+        background: #c9d9c4;
+        color: #2f3e2f;
+        cursor: pointer;
+        transition:
+          background 0.25s ease,
+          transform 0.25s ease;
+        margin-bottom: 40px;
+      }
+
+      .switch-btn:hover {
+        background: #b8cbb2;
+        transform: translateY(-3px);
+      }
+
+      /* FULL-WIDTH TAB LIST */
+      .link-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+      }
+
+      /* CARD BASE */
+      .link-card {
+        width: 100%;
+        height: 160px;
+        padding: 25px;
+        border-radius: 16px;
+        text-decoration: none;
+        color: #2f3e2f;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          background 0.25s ease;
+        position: relative;
+        overflow: hidden;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background-size: cover;
+        background-position: center;
+      }
+
+      /* INDIVIDUAL BACKGROUNDS */
+      .wordle-card {
+        background-image: url("images/baby.avif");
+      }
+
+      .gallery-card {
+        background-image: url("images/eucalyptus.webp");
+      }
+
+      .notes-card {
+        background-image: url("images/hydrangea.jpg");
+      }
+
+      .goals-card {
+        background-image: url("images/lillies.jpg");
+      }
+
+      .farm-card {
+        background-image: url("images/tulip.avif");
+      }
+
+      /* LIGHT PINK HIGHLIGHT */
+      .link-card:hover {
+        background-color: rgba(255, 238, 244, 0.7);
+        background-blend-mode: lighten;
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      /* GLOW EFFECT */
+      .link-card:hover::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 16px;
+        box-shadow: 0 0 20px rgba(255, 182, 193, 0.4);
+        pointer-events: none;
+      }
+
+      .link-card h3 {
+        margin: 0;
+        font-size: 1.6rem;
+        background: rgba(255, 255, 255, 0.75);
+        padding: 8px 16px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="home-container">
+      <h1 class="welcome" id="welcomeText">Welcome</h1>
+      <p class="desc">Choose where you want to go</p>
+
+      <button class="switch-btn" onclick="switchPlayer()">Switch Player</button>
+
+      <div class="link-grid">
+        <a href="wordle.html" class="link-card wordle-card"><h3>Wordle</h3></a>
+        <a href="gallery/gallery.html" class="link-card gallery-card"
+          ><h3>Gallery</h3></a
+        >
+        <a href="notes/notes.html" class="link-card notes-card"
+          ><h3>Notes</h3></a
+        >
+        <a href="shared-goals/shared-goals.html" class="link-card goals-card"
+          ><h3>Shared Goals</h3></a
+        >
+        <a href="farm.html" class="link-card farm-card"><h3>Farm</h3></a>
+      </div>
+    </div>
+
+    <script>
+      /* GREETING */
+      const player = localStorage.getItem("selected_player") || "Guest";
+      document.getElementById("welcomeText").textContent = `Welcome, ${player}`;
+
+      /* SWITCH PLAYER */
+      function switchPlayer() {
+        localStorage.removeItem("selected_player");
+        window.location.href = "../index.html";
+      }
+
+      /* POP-IN ANIMATION */
+      const cards = document.querySelectorAll(".link-card");
+      cards.forEach((card, i) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        setTimeout(() => {
+          card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }, 150 * i);
+      });
+    </script>
+  </body>
+</html>

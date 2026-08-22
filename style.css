@@ -1,0 +1,72 @@
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: #e8f2e4; /* soft sage */
+  color: #2f3e2f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CONTAINER */
+.container {
+  text-align: center;
+  padding: 20px;
+}
+
+/* TITLE */
+.title {
+  font-size: 2.4rem;
+  margin-bottom: 5px;
+  color: #2f3e2f;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  opacity: 0.7;
+}
+
+/* PLAYER GRID */
+.player-grid {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* PLAYER CARD */
+.player-card {
+  background: #f5f9f4;
+  border-radius: 18px;
+  padding: 20px;
+  width: 220px;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.player-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* PLAYER IMAGE */
+.player-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+/* PLAYER NAME */
+.player-name {
+  font-size: 1.4rem;
+  margin: 0;
+  color: #2f3e2f;
+}

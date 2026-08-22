@@ -1,0 +1,209 @@
+/* BACKGROUND */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  background: url("media/chapter1.jpg") center center / cover no-repeat;
+  filter: brightness(0.6) blur(2px);
+  z-index: -1;
+}
+
+/* BOOK CONTAINER */
+.book-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+  color: white;
+  font-family: "Inter", sans-serif;
+}
+
+/* PAGE */
+.page {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 55px;
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  min-height: 750px;
+  text-align: center;
+  position: relative;
+}
+
+/* PAGE ANIMATION */
+.animate-page {
+  animation: fadePage 0.6s ease;
+}
+
+@keyframes fadePage {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TITLES */
+.page h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.page h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* TEXT */
+.page p {
+  line-height: 1.9;
+  font-size: 1.2rem;
+  opacity: 0.95;
+  text-align: left;
+}
+
+/* COVER IMAGE & TOC IMAGE */
+.cover-img,
+.toc-img {
+  width: 100%;
+  max-width: 650px;
+  border-radius: 25px;
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.5);
+  margin-bottom: 40px;
+}
+
+/* COVER BUTTONS */
+.cover-buttons,
+.toc-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.cover-btn,
+.toc-btn {
+  padding: 18px 40px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  color: white;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition: 0.3s;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.cover-btn:hover,
+.toc-btn:hover {
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.7);
+}
+
+/* IMAGE STRIP */
+.image-strip {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+.image-strip img {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  border-radius: 22px;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+  object-fit: cover;
+}
+
+/* SONGS */
+.music-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: nowrap;
+  margin-top: 40px;
+}
+
+.spotify-card {
+  width: 400px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 30px;
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+
+.spotify-card iframe {
+  height: 480px;
+}
+
+.disc-title {
+  margin-bottom: 15px;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+/* NAV BUTTONS */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 35px;
+}
+
+#nextBtn {
+  order: 2;
+}
+
+#prevBtn {
+  order: 1;
+}
+
+.nav-btn {
+  padding: 16px 30px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
+  font-size: 1.1rem;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* BACK TO GALLERY LINK */
+.gallery-link {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 16px 30px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.25s;
+  font-size: 1.1rem;
+}
+
+.gallery-link:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* STICKERS — STATIC, ONE PER PAGE */
+.sticker {
+  position: absolute;
+  width: 130px;
+  opacity: 0.9;
+  pointer-events: none;
+}
